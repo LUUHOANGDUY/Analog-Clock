@@ -1,0 +1,12 @@
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/ADMIN/Downloads/Analog_Clock_VGA_ArtyA7/Analog_Clock_VGA_ArtyA7/src/trig_pkg.vhd" into library xil_defaultlib
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Xilinx/Vivado/2022.2/Analog_clock/Analog_clock.srcs/sources_1/new/font_pkg.vhd" into library xil_defaultlib
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Xilinx/Vivado/2022.2/Analog_clock/Analog_clock.srcs/sources_1/new/clock_renderer.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'clock_renderer'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Xilinx/Vivado/2022.2/Analog_clock/Analog_clock.srcs/sources_1/new/debounce.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'debounce'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/ADMIN/Downloads/Analog_Clock_VGA_ArtyA7/Analog_Clock_VGA_ArtyA7/src/time_counter.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'time_counter'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/ADMIN/Downloads/Analog_Clock_VGA_ArtyA7/Analog_Clock_VGA_ArtyA7/src/top.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'top'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Xilinx/Vivado/2022.2/Analog_clock/Analog_clock.srcs/sim_1/new/tb_top.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'tb_top'

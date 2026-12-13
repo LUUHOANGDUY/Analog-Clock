@@ -1,0 +1,7 @@
+Running: xsim.dir/tb_vga_sync_behav/xsimk.exe -simmode gui -wdb tb_vga_sync_behav.wdb -simrunnum 0 -socket 49875
+Design successfully loaded
+Design Loading Memory Usage: 9516 KB (Peak: 9516 KB)
+Design Loading CPU Usage: 15 ms
+Simulation completed
+Simulation Memory Usage: 18052 KB (Peak: 18052 KB)
+Simulation CPU Usage: 1156 ms

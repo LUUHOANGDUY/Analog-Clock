@@ -1,0 +1,13 @@
+0.7
+2020.2
+Oct 14 2022
+05:20:55
+C:/Users/ADMIN/Downloads/Analog_Clock_VGA_ArtyA7/Analog_Clock_VGA_ArtyA7/src/time_counter.vhd,1794852903,vhdl,C:/Users/ADMIN/Downloads/Analog_Clock_VGA_ArtyA7/Analog_Clock_VGA_ArtyA7/src/top.vhd,,,time_counter,,,,,,,,
+C:/Users/ADMIN/Downloads/Analog_Clock_VGA_ArtyA7/Analog_Clock_VGA_ArtyA7/src/top.vhd,1797079196,vhdl,C:/Xilinx/Vivado/2022.2/Analog_clock/Analog_clock.srcs/sim_1/new/tb_top.vhd,,,top,,,,,,,,
+C:/Users/ADMIN/Downloads/Analog_Clock_VGA_ArtyA7/Analog_Clock_VGA_ArtyA7/src/trig_pkg.vhd,1794852301,vhdl,C:/Xilinx/Vivado/2022.2/Analog_clock/Analog_clock.srcs/sources_1/new/clock_renderer.vhd,,,trig_pkg,,,,,,,,
+C:/Xilinx/Vivado/2022.2/Analog_clock/Analog_clock.srcs/sim_1/new/tb_top.vhd,1797195180,vhdl,,,,tb_top,,,,,,,,
+C:/Xilinx/Vivado/2022.2/Analog_clock/Analog_clock.srcs/sim_1/new/tb_vga_sync.vhd,1797193957,vhdl,,,,tb_vga_sync,,,,,,,,
+C:/Xilinx/Vivado/2022.2/Analog_clock/Analog_clock.srcs/sources_1/new/clock_renderer.vhd,1795593694,vhdl,C:/Users/ADMIN/Downloads/Analog_Clock_VGA_ArtyA7/Analog_Clock_VGA_ArtyA7/src/top.vhd,,,clock_renderer,,,,,,,,
+C:/Xilinx/Vivado/2022.2/Analog_clock/Analog_clock.srcs/sources_1/new/debounce.vhd,1794852579,vhdl,C:/Users/ADMIN/Downloads/Analog_Clock_VGA_ArtyA7/Analog_Clock_VGA_ArtyA7/src/top.vhd,,,debounce,,,,,,,,
+C:/Xilinx/Vivado/2022.2/Analog_clock/Analog_clock.srcs/sources_1/new/font_pkg.vhd,1795593126,vhdl,C:/Xilinx/Vivado/2022.2/Analog_clock/Analog_clock.srcs/sources_1/new/clock_renderer.vhd,,,font_pkg,,,,,,,,
+C:/Xilinx/Vivado/2022.2/Analog_clock/Analog_clock.srcs/sources_1/new/vga_sync.vhd,1797193982,vhdl,C:/Users/ADMIN/Downloads/Analog_Clock_VGA_ArtyA7/Analog_Clock_VGA_ArtyA7/src/top.vhd,,,vga_sync,,,,,,,,

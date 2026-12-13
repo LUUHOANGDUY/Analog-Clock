@@ -1,0 +1,219 @@
+#-----------------------------------------------------------
+# Vivado v2022.2 (64-bit)
+# SW Build 3671981 on Fri Oct 14 05:00:03 MDT 2022
+# IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+# Start of session at: Sat Dec 12 01:44:13 2026
+# Process ID: 25200
+# Current directory: C:/Xilinx/Vivado/2022.2/Analog_clock
+# Command line: vivado.exe -gui_launcher_event rodinguilauncherevent25712 C:\Xilinx\Vivado\2022.2\Analog_clock\Analog_clock.xpr
+# Log file: C:/Xilinx/Vivado/2022.2/Analog_clock/vivado.log
+# Journal file: C:/Xilinx/Vivado/2022.2/Analog_clock\vivado.jou
+# Running On: DESKTOP-R04VLRC, OS: Windows, CPU Frequency: 3793 MHz, CPU Physical cores: 16, Host memory: 16438 MB
+#-----------------------------------------------------------
+start_gui
+open_project C:/Xilinx/Vivado/2022.2/Analog_clock/Analog_clock.xpr
+update_compile_order -fileset sources_1
+reset_run synth_1
+launch_runs synth_1 -jobs 8
+wait_on_run synth_1
+open_run synth_1 -name synth_1
+report_timing_summary -delay_type min_max -report_unconstrained -check_timing_verbose -max_paths 10 -input_pins -routable_nets -name timing_1
+launch_runs impl_1 -jobs 8
+wait_on_run impl_1
+open_run impl_1
+report_timing_summary -delay_type min_max -report_unconstrained -check_timing_verbose -max_paths 10 -input_pins -routable_nets -name timing_1
+create_bd_design "design_1"
+update_compile_order -fileset sources_1
+create_bd_cell -type module -reference debounce debounce_0
+create_bd_cell -type module -reference clock_renderer clock_renderer_0
+create_bd_cell -type module -reference time_counter time_counter_0
+create_bd_cell -type module -reference vga_sync vga_sync_0
+set_property location {2 460 -113} [get_bd_cells clock_renderer_0]
+set_property location {2.5 530 -152} [get_bd_cells clock_renderer_0]
+set_property location {1.5 289 -192} [get_bd_cells time_counter_0]
+set_property location {4 719 -138} [get_bd_cells clock_renderer_0]
+set_property location {2 309 -19} [get_bd_cells vga_sync_0]
+startgroup
+apply_bd_automation -rule xilinx.com:bd_rule:clkrst -config { Clk {New Clocking Wizard} Freq {100} Ref_Clk0 {} Ref_Clk1 {} Ref_Clk2 {}}  [get_bd_pins debounce_0/clk]
+apply_bd_automation -rule xilinx.com:bd_rule:clkrst -config { Clk {New Clocking Wizard} Freq {100} Ref_Clk0 {} Ref_Clk1 {} Ref_Clk2 {}}  [get_bd_pins time_counter_0/clk]
+endgroup
+startgroup
+set_property -dict [list \
+  CONFIG.RESET_PORT {resetn} \
+  CONFIG.RESET_TYPE {ACTIVE_LOW} \
+] [get_bd_cells clk_wiz_1]
+endgroup
+undo
+undo
+copy_bd_objs /  [get_bd_cells {debounce_0}]
+set_property location {2.5 817 -69} [get_bd_cells time_counter_0]
+set_property location {2.5 700 106} [get_bd_cells debounce_1]
+set_property location {3 642 -53} [get_bd_cells debounce_0]
+set_property location {3 668 108} [get_bd_cells debounce_1]
+set_property location {3 653 -54} [get_bd_cells debounce_0]
+set_property location {3 698 77} [get_bd_cells debounce_1]
+connect_bd_net [get_bd_pins debounce_0/btn_pulse] [get_bd_pins time_counter_0/inc_hour]
+connect_bd_net [get_bd_pins debounce_1/btn_pulse] [get_bd_pins time_counter_0/inc_min]
+set_property location {4 855 -267} [get_bd_cells clock_renderer_0]
+set_property location {2 604 -170} [get_bd_cells vga_sync_0]
+set_property location {0.5 337 -86} [get_bd_cells debounce_0]
+set_property location {1 345 66} [get_bd_cells debounce_1]
+set_property location {1.5 587 -6} [get_bd_cells time_counter_0]
+set_property location {2.5 714 -240} [get_bd_cells vga_sync_0]
+set_property location {3.5 845 9} [get_bd_cells clock_renderer_0]
+connect_bd_net [get_bd_pins time_counter_0/hours] [get_bd_pins clock_renderer_0/hours]
+connect_bd_net [get_bd_pins time_counter_0/mins] [get_bd_pins clock_renderer_0/mins]
+connect_bd_net [get_bd_pins time_counter_0/secs] [get_bd_pins clock_renderer_0/secs]
+set_property location {3 559 113} [get_bd_cells vga_sync_0]
+set_property location {3 564 203} [get_bd_cells vga_sync_0]
+connect_bd_net [get_bd_pins vga_sync_0/h_count] [get_bd_pins clock_renderer_0/h_count]
+connect_bd_net [get_bd_pins vga_sync_0/v_count] [get_bd_pins clock_renderer_0/v_count]
+connect_bd_net [get_bd_pins vga_sync_0/hsync] [get_bd_pins clock_renderer_0/hsync_in]
+connect_bd_net [get_bd_pins vga_sync_0/vsync] [get_bd_pins clock_renderer_0/vsync_in]
+connect_bd_net [get_bd_pins vga_sync_0/video_on] [get_bd_pins clock_renderer_0/vid_in]
+startgroup
+make_bd_pins_external  [get_bd_pins vga_sync_0/clk_100m]
+endgroup
+connect_bd_net [get_bd_ports clk_100m_0] [get_bd_pins time_counter_0/clk]
+connect_bd_net [get_bd_ports clk_100m_0] [get_bd_pins debounce_0/clk]
+connect_bd_net [get_bd_ports clk_100m_0] [get_bd_pins debounce_0/btn_in]
+delete_bd_objs [get_bd_nets clk_100m_0_1]
+connect_bd_net [get_bd_ports clk_100m_0] [get_bd_pins vga_sync_0/clk_100m]
+connect_bd_net [get_bd_ports clk_100m_0] [get_bd_pins debounce_0/clk]
+connect_bd_net [get_bd_ports clk_100m_0] [get_bd_pins debounce_1/clk]
+connect_bd_net [get_bd_ports clk_100m_0] [get_bd_pins time_counter_0/clk]
+connect_bd_net [get_bd_ports clk_100m_0] [get_bd_pins clock_renderer_0/clk_100m]
+regenerate_bd_layout
+set_property name clk_100m [get_bd_ports clk_100m_0]
+startgroup
+make_bd_pins_external  [get_bd_pins time_counter_0/rst]
+endgroup
+set_property name btn_reset [get_bd_ports rst_0]
+startgroup
+make_bd_pins_external  [get_bd_pins debounce_0/btn_in]
+endgroup
+startgroup
+make_bd_pins_external  [get_bd_pins debounce_1/btn_in]
+endgroup
+set_property name btn_hour [get_bd_ports btn_in_0]
+set_property name btn_min [get_bd_ports btn_in_1]
+startgroup
+make_bd_pins_external  [get_bd_pins clock_renderer_0/VGA_HS_O]
+endgroup
+startgroup
+make_bd_pins_external  [get_bd_pins clock_renderer_0/VGA_VS_O]
+endgroup
+startgroup
+make_bd_pins_external  [get_bd_pins clock_renderer_0/VGA_R]
+endgroup
+startgroup
+make_bd_pins_external  [get_bd_pins clock_renderer_0/VGA_G]
+endgroup
+startgroup
+make_bd_pins_external  [get_bd_pins clock_renderer_0/VGA_B]
+endgroup
+set_property name VGA_R [get_bd_ports VGA_R_0]
+set_property name VGA_G [get_bd_ports VGA_G_0]
+set_property name VGA_B [get_bd_ports VGA_B_0]
+set_property name btn_rst [get_bd_ports btn_reset]
+set_property name VGA_HS_O [get_bd_ports VGA_HS_O_0]
+set_property name VGA_VS_O [get_bd_ports VGA_VS_O_0]
+set_property location {836 191} [get_bd_ports VGA_HS_O]
+delete_bd_objs [get_bd_nets clk_100m_0_1]
+delete_bd_objs [get_bd_ports clk_100m]
+startgroup
+create_bd_cell -type ip -vlnv xilinx.com:ip:clk_wiz:6.0 clk_wiz_0
+endgroup
+set_property -dict [list CONFIG.PRIM_IN_FREQ.VALUE_SRC USER] [get_bd_cells clk_wiz_0]
+set_property -dict [list \
+  CONFIG.USE_LOCKED {false} \
+  CONFIG.USE_RESET {false} \
+] [get_bd_cells clk_wiz_0]
+connect_bd_net [get_bd_pins clk_wiz_0/clk_out1] [get_bd_pins debounce_0/clk]
+connect_bd_net [get_bd_pins clk_wiz_0/clk_out1] [get_bd_pins debounce_1/clk]
+connect_bd_net [get_bd_pins clk_wiz_0/clk_out1] [get_bd_pins time_counter_0/clk]
+connect_bd_net [get_bd_pins clk_wiz_0/clk_out1] [get_bd_pins vga_sync_0/clk_100m]
+connect_bd_net [get_bd_pins clk_wiz_0/clk_out1] [get_bd_pins clock_renderer_0/clk_100m]
+startgroup
+make_bd_pins_external  [get_bd_pins clk_wiz_0/clk_in1]
+endgroup
+set_property name clk_100m [get_bd_ports clk_in1_0]
+file mkdir C:/Xilinx/Vivado/2022.2/Analog_clock/Analog_clock.srcs/sim_1/new
+set_property SOURCE_SET sources_1 [get_filesets sim_1]
+close [ open C:/Xilinx/Vivado/2022.2/Analog_clock/Analog_clock.srcs/sim_1/new/tb_vga_sync.vhd w ]
+add_files -fileset sim_1 C:/Xilinx/Vivado/2022.2/Analog_clock/Analog_clock.srcs/sim_1/new/tb_vga_sync.vhd
+update_compile_order -fileset sim_1
+# Disabling source management mode.  This is to allow the top design properties to be set without GUI intervention.
+set_property source_mgmt_mode None [current_project]
+set_property top tb_vga_sync [get_filesets sim_1]
+set_property top_lib xil_defaultlib [get_filesets sim_1]
+# Re-enabling previously disabled source management mode.
+set_property source_mgmt_mode All [current_project]
+update_compile_order -fileset sim_1
+save_bd_design
+launch_simulation
+source tb_vga_sync.tcl
+run 17 ms
+# Disabling source management mode.  This is to allow the top design properties to be set without GUI intervention.
+set_property source_mgmt_mode None [current_project]
+set_property top top [get_filesets sim_1]
+set_property top_lib xil_defaultlib [get_filesets sim_1]
+# Re-enabling previously disabled source management mode.
+set_property source_mgmt_mode All [current_project]
+update_compile_order -fileset sim_1
+open_bd_design {C:/Xilinx/Vivado/2022.2/Analog_clock/Analog_clock.srcs/sources_1/bd/design_1/design_1.bd}
+close_bd_design [get_bd_designs design_1]
+close_sim
+# Disabling source management mode.  This is to allow the top design properties to be set without GUI intervention.
+set_property source_mgmt_mode None [current_project]
+set_property top tb_vga_sync [get_filesets sim_1]
+set_property top_lib xil_defaultlib [get_filesets sim_1]
+# Re-enabling previously disabled source management mode.
+set_property source_mgmt_mode All [current_project]
+update_compile_order -fileset sim_1
+launch_simulation
+source tb_vga_sync.tcl
+run 17 ms
+close_sim
+# Disabling source management mode.  This is to allow the top design properties to be set without GUI intervention.
+set_property source_mgmt_mode None [current_project]
+set_property top top [get_filesets sim_1]
+set_property top_lib xil_defaultlib [get_filesets sim_1]
+# Re-enabling previously disabled source management mode.
+set_property source_mgmt_mode All [current_project]
+update_compile_order -fileset sim_1
+open_bd_design {C:/Xilinx/Vivado/2022.2/Analog_clock/Analog_clock.srcs/sources_1/bd/design_1/design_1.bd}
+validate_bd_design
+validate_bd_design -force
+undo
+undo
+update_compile_order -fileset sim_1
+delete_bd_objs [get_bd_nets clk_in1_0_1] [get_bd_cells clk_wiz_0]
+connect_bd_net [get_bd_ports clk_100m] [get_bd_pins debounce_0/clk]
+save_bd_design
+update_module_reference design_1_vga_sync_0_0
+export_ip_user_files -of_objects  [get_files C:/Xilinx/Vivado/2022.2/Analog_clock/Analog_clock.srcs/sources_1/bd/design_1/design_1.bd] -no_script -reset -force -quiet
+remove_files  C:/Xilinx/Vivado/2022.2/Analog_clock/Analog_clock.srcs/sources_1/bd/design_1/design_1.bd
+set_property SOURCE_SET sources_1 [get_filesets sim_1]
+close [ open C:/Xilinx/Vivado/2022.2/Analog_clock/Analog_clock.srcs/sim_1/new/tb_top.vhd w ]
+add_files -fileset sim_1 C:/Xilinx/Vivado/2022.2/Analog_clock/Analog_clock.srcs/sim_1/new/tb_top.vhd
+update_compile_order -fileset sim_1
+# Disabling source management mode.  This is to allow the top design properties to be set without GUI intervention.
+set_property source_mgmt_mode None [current_project]
+set_property top top [get_filesets sim_1]
+set_property top_lib xil_defaultlib [get_filesets sim_1]
+# Re-enabling previously disabled source management mode.
+set_property source_mgmt_mode All [current_project]
+update_compile_order -fileset sim_1
+# Disabling source management mode.  This is to allow the top design properties to be set without GUI intervention.
+set_property source_mgmt_mode None [current_project]
+set_property top tb_top [get_filesets sim_1]
+set_property top_lib xil_defaultlib [get_filesets sim_1]
+# Re-enabling previously disabled source management mode.
+set_property source_mgmt_mode All [current_project]
+update_compile_order -fileset sim_1
+launch_simulation
+source tb_top.tcl
+run 17 ms
+run 60 ms
+close_sim
