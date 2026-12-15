@@ -1,4 +1,4 @@
-set_property SRC_FILE_INFO {cfile:C:/Users/ADMIN/Downloads/Analog_Clock_VGA_ArtyA7/Analog_Clock_VGA_ArtyA7/constraints/arty_a7_35t_pmod_vga.xdc rfile:../../../../../../../Users/ADMIN/Downloads/Analog_Clock_VGA_ArtyA7/Analog_Clock_VGA_ArtyA7/constraints/arty_a7_35t_pmod_vga.xdc id:1} [current_design]
+set_property SRC_FILE_INFO {cfile:C:/Xilinx/Vivado/2022.2/Project/Analog_clock/Analog_clock.srcs/constrs_1/imports/constraints/arty_a7_35t_pmod_vga.xdc rfile:../../../Analog_clock.srcs/constrs_1/imports/constraints/arty_a7_35t_pmod_vga.xdc id:1} [current_design]
 set_property src_info {type:XDC file:1 line:2 export:INPUT save:INPUT read:READ} [current_design]
 set_property -dict { PACKAGE_PIN E3 IOSTANDARD LVCMOS33 } [get_ports { clk_100m }]
 set_property src_info {type:XDC file:1 line:6 export:INPUT save:INPUT read:READ} [current_design]

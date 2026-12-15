@@ -1,12 +1,12 @@
 # compile vhdl design source files
 vhdl xil_defaultlib  \
-"../../../../../../../../Users/ADMIN/Downloads/Analog_Clock_VGA_ArtyA7/Analog_Clock_VGA_ArtyA7/src/trig_pkg.vhd" \
+"../../../../Analog_clock.srcs/sources_1/imports/src/trig_pkg.vhd" \
 "../../../../Analog_clock.srcs/sources_1/new/font_pkg.vhd" \
 "../../../../Analog_clock.srcs/sources_1/new/clock_renderer.vhd" \
 "../../../../Analog_clock.srcs/sources_1/new/debounce.vhd" \
-"../../../../../../../../Users/ADMIN/Downloads/Analog_Clock_VGA_ArtyA7/Analog_Clock_VGA_ArtyA7/src/time_counter.vhd" \
+"../../../../Analog_clock.srcs/sources_1/imports/src/time_counter.vhd" \
 "../../../../Analog_clock.srcs/sources_1/new/vga_sync.vhd" \
-"../../../../../../../../Users/ADMIN/Downloads/Analog_Clock_VGA_ArtyA7/Analog_Clock_VGA_ArtyA7/src/top.vhd" \
+"../../../../Analog_clock.srcs/sources_1/imports/src/top.vhd" \
 "../../../../Analog_clock.srcs/sim_1/new/tb_top.vhd" \
 
 # Do not sort compile order

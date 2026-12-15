@@ -17,7 +17,7 @@ proc create_report { reportName command } {
   }
 }
 namespace eval ::optrace {
-  variable script "C:/Xilinx/Vivado/2022.2/Analog_clock/Analog_clock.runs/impl_1/top.tcl"
+  variable script "C:/Xilinx/Vivado/2022.2/Project/Analog_clock/Analog_clock.runs/impl_1/top.tcl"
   variable category "vivado_impl"
 }
 
@@ -123,12 +123,29 @@ set ACTIVE_STEP init_design
 set rc [catch {
   create_msg_db init_design.pb
   set_param chipscope.maxJobs 4
-  reset_param project.defaultXPMLibraries 
-  open_checkpoint C:/Xilinx/Vivado/2022.2/Analog_clock/Analog_clock.runs/impl_1/top.dcp
-  set_property webtalk.parent_dir C:/Xilinx/Vivado/2022.2/Analog_clock/Analog_clock.cache/wt [current_project]
-  set_property parent.project_path C:/Xilinx/Vivado/2022.2/Analog_clock/Analog_clock.xpr [current_project]
-  set_property ip_output_repo C:/Xilinx/Vivado/2022.2/Analog_clock/Analog_clock.cache/ip [current_project]
+OPTRACE "create in-memory project" START { }
+  create_project -in_memory -part xc7a35ticsg324-1L
+  set_property board_part digilentinc.com:arty-a7-35:part0:1.1 [current_project]
+  set_property design_mode GateLvl [current_fileset]
+  set_param project.singleFileAddWarning.threshold 0
+OPTRACE "create in-memory project" END { }
+OPTRACE "set parameters" START { }
+  set_property webtalk.parent_dir C:/Xilinx/Vivado/2022.2/Project/Analog_clock/Analog_clock.cache/wt [current_project]
+  set_property parent.project_path C:/Xilinx/Vivado/2022.2/Project/Analog_clock/Analog_clock.xpr [current_project]
+  set_property ip_output_repo C:/Xilinx/Vivado/2022.2/Project/Analog_clock/Analog_clock.cache/ip [current_project]
   set_property ip_cache_permissions {read write} [current_project]
+OPTRACE "set parameters" END { }
+OPTRACE "add files" START { }
+  add_files -quiet C:/Xilinx/Vivado/2022.2/Project/Analog_clock/Analog_clock.runs/synth_1/top.dcp
+OPTRACE "read constraints: implementation" START { }
+  read_xdc C:/Xilinx/Vivado/2022.2/Project/Analog_clock/Analog_clock.srcs/constrs_1/imports/constraints/arty_a7_35t_pmod_vga.xdc
+OPTRACE "read constraints: implementation" END { }
+OPTRACE "add files" END { }
+OPTRACE "link_design" START { }
+  link_design -top top -part xc7a35ticsg324-1L 
+OPTRACE "link_design" END { }
+OPTRACE "gray box cells" START { }
+OPTRACE "gray box cells" END { }
 OPTRACE "init_design_reports" START { REPORT }
 OPTRACE "init_design_reports" END { }
 OPTRACE "init_design_write_hwdef" START { }
@@ -278,4 +295,34 @@ OPTRACE "route_design write_checkpoint" END { }
 
 OPTRACE "route_design misc" END { }
 OPTRACE "Phase: Route Design" END { }
+OPTRACE "Phase: Write Bitstream" START { ROLLUP_AUTO }
+OPTRACE "write_bitstream setup" START { }
+start_step write_bitstream
+set ACTIVE_STEP write_bitstream
+set rc [catch {
+  create_msg_db write_bitstream.pb
+OPTRACE "read constraints: write_bitstream" START { }
+OPTRACE "read constraints: write_bitstream" END { }
+  catch { write_mem_info -force -no_partial_mmi top.mmi }
+OPTRACE "write_bitstream setup" END { }
+OPTRACE "write_bitstream" START { }
+  write_bitstream -force top.bit 
+OPTRACE "write_bitstream" END { }
+OPTRACE "write_bitstream misc" START { }
+OPTRACE "read constraints: write_bitstream_post" START { }
+OPTRACE "read constraints: write_bitstream_post" END { }
+  catch {write_debug_probes -quiet -force top}
+  catch {file copy -force top.ltx debug_nets.ltx}
+  close_msg_db -file write_bitstream.pb
+} RESULT]
+if {$rc} {
+  step_failed write_bitstream
+  return -code error $RESULT
+} else {
+  end_step write_bitstream
+  unset ACTIVE_STEP 
+}
+
+OPTRACE "write_bitstream misc" END { }
+OPTRACE "Phase: Write Bitstream" END { }
 OPTRACE "impl_1" END { }

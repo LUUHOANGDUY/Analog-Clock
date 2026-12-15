@@ -4,7 +4,7 @@
 
 set TIME_start [clock seconds] 
 namespace eval ::optrace {
-  variable script "C:/Xilinx/Vivado/2022.2/Analog_clock/Analog_clock.runs/synth_1/top.tcl"
+  variable script "C:/Xilinx/Vivado/2022.2/Project/Analog_clock/Analog_clock.runs/synth_1/top.tcl"
   variable category "vivado_synth"
 }
 
@@ -76,23 +76,23 @@ create_project -in_memory -part xc7a35ticsg324-1L
 set_param project.singleFileAddWarning.threshold 0
 set_param project.compositeFile.enableAutoGeneration 0
 set_param synth.vivado.isSynthRun true
-set_property webtalk.parent_dir C:/Xilinx/Vivado/2022.2/Analog_clock/Analog_clock.cache/wt [current_project]
-set_property parent.project_path C:/Xilinx/Vivado/2022.2/Analog_clock/Analog_clock.xpr [current_project]
+set_property webtalk.parent_dir C:/Xilinx/Vivado/2022.2/Project/Analog_clock/Analog_clock.cache/wt [current_project]
+set_property parent.project_path C:/Xilinx/Vivado/2022.2/Project/Analog_clock/Analog_clock.xpr [current_project]
 set_property default_lib xil_defaultlib [current_project]
 set_property target_language Verilog [current_project]
 set_property board_part digilentinc.com:arty-a7-35:part0:1.1 [current_project]
-set_property ip_output_repo c:/Xilinx/Vivado/2022.2/Analog_clock/Analog_clock.cache/ip [current_project]
+set_property ip_output_repo c:/Xilinx/Vivado/2022.2/Project/Analog_clock/Analog_clock.cache/ip [current_project]
 set_property ip_cache_permissions {read write} [current_project]
 OPTRACE "Creating in-memory project" END { }
 OPTRACE "Adding files" START { }
 read_vhdl -library xil_defaultlib {
-  C:/Users/ADMIN/Downloads/Analog_Clock_VGA_ArtyA7/Analog_Clock_VGA_ArtyA7/src/trig_pkg.vhd
-  C:/Xilinx/Vivado/2022.2/Analog_clock/Analog_clock.srcs/sources_1/new/font_pkg.vhd
-  C:/Xilinx/Vivado/2022.2/Analog_clock/Analog_clock.srcs/sources_1/new/clock_renderer.vhd
-  C:/Xilinx/Vivado/2022.2/Analog_clock/Analog_clock.srcs/sources_1/new/debounce.vhd
-  C:/Users/ADMIN/Downloads/Analog_Clock_VGA_ArtyA7/Analog_Clock_VGA_ArtyA7/src/time_counter.vhd
-  C:/Xilinx/Vivado/2022.2/Analog_clock/Analog_clock.srcs/sources_1/new/vga_sync.vhd
-  C:/Users/ADMIN/Downloads/Analog_Clock_VGA_ArtyA7/Analog_Clock_VGA_ArtyA7/src/top.vhd
+  C:/Xilinx/Vivado/2022.2/Project/Analog_clock/Analog_clock.srcs/sources_1/imports/src/trig_pkg.vhd
+  C:/Xilinx/Vivado/2022.2/Project/Analog_clock/Analog_clock.srcs/sources_1/new/font_pkg.vhd
+  C:/Xilinx/Vivado/2022.2/Project/Analog_clock/Analog_clock.srcs/sources_1/new/clock_renderer.vhd
+  C:/Xilinx/Vivado/2022.2/Project/Analog_clock/Analog_clock.srcs/sources_1/new/debounce.vhd
+  C:/Xilinx/Vivado/2022.2/Project/Analog_clock/Analog_clock.srcs/sources_1/imports/src/time_counter.vhd
+  C:/Xilinx/Vivado/2022.2/Project/Analog_clock/Analog_clock.srcs/sources_1/new/vga_sync.vhd
+  C:/Xilinx/Vivado/2022.2/Project/Analog_clock/Analog_clock.srcs/sources_1/imports/src/top.vhd
 }
 OPTRACE "Adding files" END { }
 # Mark all dcp files as not used in implementation to prevent them from being
@@ -103,12 +103,12 @@ OPTRACE "Adding files" END { }
 foreach dcp [get_files -quiet -all -filter file_type=="Design\ Checkpoint"] {
   set_property used_in_implementation false $dcp
 }
-read_xdc C:/Users/ADMIN/Downloads/Analog_Clock_VGA_ArtyA7/Analog_Clock_VGA_ArtyA7/constraints/arty_a7_35t_pmod_vga.xdc
-set_property used_in_implementation false [get_files C:/Users/ADMIN/Downloads/Analog_Clock_VGA_ArtyA7/Analog_Clock_VGA_ArtyA7/constraints/arty_a7_35t_pmod_vga.xdc]
+read_xdc C:/Xilinx/Vivado/2022.2/Project/Analog_clock/Analog_clock.srcs/constrs_1/imports/constraints/arty_a7_35t_pmod_vga.xdc
+set_property used_in_implementation false [get_files C:/Xilinx/Vivado/2022.2/Project/Analog_clock/Analog_clock.srcs/constrs_1/imports/constraints/arty_a7_35t_pmod_vga.xdc]
 
 set_param ips.enableIPCacheLiteLoad 1
 
-read_checkpoint -auto_incremental -incremental C:/Xilinx/Vivado/2022.2/Analog_clock/Analog_clock.srcs/utils_1/imports/synth_1/top.dcp
+read_checkpoint -auto_incremental -incremental C:/Xilinx/Vivado/2022.2/Project/Analog_clock/Analog_clock.srcs/utils_1/imports/synth_1/top.dcp
 close [open __synthesis_is_running__ w]
 
 OPTRACE "synth_design" START { }

@@ -24,7 +24,7 @@ else
 fi
 export LD_LIBRARY_PATH
 
-HD_PWD='C:/Xilinx/Vivado/2022.2/Analog_clock/Analog_clock.runs/synth_1'
+HD_PWD='C:/Xilinx/Vivado/2022.2/Project/Analog_clock/Analog_clock.runs/synth_1'
 cd "$HD_PWD"
 
 HD_LOG=runme.log

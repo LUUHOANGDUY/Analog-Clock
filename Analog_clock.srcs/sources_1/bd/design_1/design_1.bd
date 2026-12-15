@@ -1,7 +1,7 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0xC7D32018A4FEBE24",
+      "boundary_crc": "0xC7D32018B9BF839A",
       "device": "xc7a35ticsg324-1L",
       "gen_directory": "../../../../Analog_clock.gen/sources_1/bd/design_1",
       "name": "design_1",
@@ -10,15 +10,24 @@
       "tool_version": "2022.2"
     },
     "design_tree": {
-      "debounce_0": "",
-      "clock_renderer_0": "",
-      "time_counter_0": "",
-      "debounce_1": "",
-      "vga_sync_0": ""
+      "u_time": "",
+      "u_vga": "",
+      "u_deb_hour": "",
+      "u_deb_min": "",
+      "u_deb_rst": "",
+      "u_render": ""
     },
     "ports": {
+      "clk_100m": {
+        "type": "clk",
+        "direction": "I",
+        "parameters": {
+          "FREQ_HZ": {
+            "value": "100000000"
+          }
+        }
+      },
       "btn_rst": {
-        "type": "rst",
         "direction": "I"
       },
       "btn_hour": {
@@ -47,18 +56,105 @@
         "direction": "O",
         "left": "3",
         "right": "0"
-      },
-      "clk_100m": {
-        "type": "clk",
-        "direction": "I"
       }
     },
     "components": {
-      "debounce_0": {
+      "u_time": {
+        "vlnv": "xilinx.com:module_ref:time_counter:1.0",
+        "xci_name": "design_1_u_time_0",
+        "xci_path": "ip\\design_1_u_time_0\\design_1_u_time_0.xci",
+        "inst_hier_path": "u_time",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "time_counter",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_RESET": {
+                "value": "rst",
+                "value_src": "constant"
+              },
+              "FREQ_HZ": {
+                "value": "100000000",
+                "value_src": "user_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "design_1_clk_100m",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "rst": {
+            "type": "rst",
+            "direction": "I"
+          },
+          "inc_hour": {
+            "direction": "I"
+          },
+          "inc_min": {
+            "direction": "I"
+          },
+          "hours": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "mins": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "secs": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          }
+        }
+      },
+      "u_vga": {
+        "vlnv": "xilinx.com:module_ref:vga_sync:1.0",
+        "xci_name": "design_1_u_vga_0",
+        "xci_path": "ip\\design_1_u_vga_0\\design_1_u_vga_0.xci",
+        "inst_hier_path": "u_vga",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "vga_sync",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clk_100m": {
+            "direction": "I"
+          },
+          "h_count": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "v_count": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "hsync": {
+            "direction": "O"
+          },
+          "vsync": {
+            "direction": "O"
+          },
+          "video_on": {
+            "direction": "O"
+          }
+        }
+      },
+      "u_deb_hour": {
         "vlnv": "xilinx.com:module_ref:debounce:1.0",
-        "xci_name": "design_1_debounce_0_0",
-        "xci_path": "ip\\design_1_debounce_0_0\\design_1_debounce_0_0.xci",
-        "inst_hier_path": "debounce_0",
+        "xci_name": "design_1_u_deb_hour_0",
+        "xci_path": "ip\\design_1_u_deb_hour_0\\design_1_u_deb_hour_0.xci",
+        "inst_hier_path": "u_deb_hour",
         "reference_info": {
           "ref_type": "hdl",
           "ref_name": "debounce",
@@ -67,21 +163,7 @@
         "ports": {
           "clk": {
             "type": "clk",
-            "direction": "I",
-            "parameters": {
-              "FREQ_HZ": {
-                "value": "100000000",
-                "value_src": "ip_prop"
-              },
-              "PHASE": {
-                "value": "0.0",
-                "value_src": "ip_prop"
-              },
-              "CLK_DOMAIN": {
-                "value": "/clk_wiz_0_clk_out1",
-                "value_src": "ip_prop"
-              }
-            }
+            "direction": "I"
           },
           "btn_in": {
             "direction": "I"
@@ -94,11 +176,63 @@
           }
         }
       },
-      "clock_renderer_0": {
+      "u_deb_min": {
+        "vlnv": "xilinx.com:module_ref:debounce:1.0",
+        "xci_name": "design_1_u_deb_min_0",
+        "xci_path": "ip\\design_1_u_deb_min_0\\design_1_u_deb_min_0.xci",
+        "inst_hier_path": "u_deb_min",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "debounce",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I"
+          },
+          "btn_in": {
+            "direction": "I"
+          },
+          "btn_state": {
+            "direction": "O"
+          },
+          "btn_pulse": {
+            "direction": "O"
+          }
+        }
+      },
+      "u_deb_rst": {
+        "vlnv": "xilinx.com:module_ref:debounce:1.0",
+        "xci_name": "design_1_u_deb_rst_0",
+        "xci_path": "ip\\design_1_u_deb_rst_0\\design_1_u_deb_rst_0.xci",
+        "inst_hier_path": "u_deb_rst",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "debounce",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I"
+          },
+          "btn_in": {
+            "direction": "I"
+          },
+          "btn_state": {
+            "direction": "O"
+          },
+          "btn_pulse": {
+            "direction": "O"
+          }
+        }
+      },
+      "u_render": {
         "vlnv": "xilinx.com:module_ref:clock_renderer:1.0",
-        "xci_name": "design_1_clock_renderer_0_0",
-        "xci_path": "ip\\design_1_clock_renderer_0_0\\design_1_clock_renderer_0_0.xci",
-        "inst_hier_path": "clock_renderer_0",
+        "xci_name": "design_1_u_render_0",
+        "xci_path": "ip\\design_1_u_render_0\\design_1_u_render_0.xci",
+        "inst_hier_path": "u_render",
         "reference_info": {
           "ref_type": "hdl",
           "ref_name": "clock_renderer",
@@ -106,21 +240,7 @@
         },
         "ports": {
           "clk_100m": {
-            "direction": "I",
-            "parameters": {
-              "FREQ_HZ": {
-                "value": "100000000",
-                "value_src": "ip_prop"
-              },
-              "PHASE": {
-                "value": "0.0",
-                "value_src": "ip_prop"
-              },
-              "CLK_DOMAIN": {
-                "value": "/clk_wiz_0_clk_out1",
-                "value_src": "ip_prop"
-              }
-            }
+            "direction": "I"
           },
           "hours": {
             "direction": "I",
@@ -178,260 +298,132 @@
             "right": "0"
           }
         }
-      },
-      "time_counter_0": {
-        "vlnv": "xilinx.com:module_ref:time_counter:1.0",
-        "xci_name": "design_1_time_counter_0_0",
-        "xci_path": "ip\\design_1_time_counter_0_0\\design_1_time_counter_0_0.xci",
-        "inst_hier_path": "time_counter_0",
-        "reference_info": {
-          "ref_type": "hdl",
-          "ref_name": "time_counter",
-          "boundary_crc": "0x0"
-        },
-        "ports": {
-          "clk": {
-            "type": "clk",
-            "direction": "I",
-            "parameters": {
-              "ASSOCIATED_RESET": {
-                "value": "rst",
-                "value_src": "constant"
-              },
-              "FREQ_HZ": {
-                "value": "100000000",
-                "value_src": "ip_prop"
-              },
-              "PHASE": {
-                "value": "0.0",
-                "value_src": "ip_prop"
-              },
-              "CLK_DOMAIN": {
-                "value": "/clk_wiz_0_clk_out1",
-                "value_src": "ip_prop"
-              }
-            }
-          },
-          "rst": {
-            "type": "rst",
-            "direction": "I"
-          },
-          "inc_hour": {
-            "direction": "I"
-          },
-          "inc_min": {
-            "direction": "I"
-          },
-          "hours": {
-            "direction": "O",
-            "left": "31",
-            "right": "0"
-          },
-          "mins": {
-            "direction": "O",
-            "left": "31",
-            "right": "0"
-          },
-          "secs": {
-            "direction": "O",
-            "left": "31",
-            "right": "0"
-          }
-        }
-      },
-      "debounce_1": {
-        "vlnv": "xilinx.com:module_ref:debounce:1.0",
-        "xci_name": "design_1_debounce_0_1",
-        "xci_path": "ip\\design_1_debounce_0_1\\design_1_debounce_0_1.xci",
-        "inst_hier_path": "debounce_1",
-        "reference_info": {
-          "ref_type": "hdl",
-          "ref_name": "debounce",
-          "boundary_crc": "0x0"
-        },
-        "ports": {
-          "clk": {
-            "type": "clk",
-            "direction": "I",
-            "parameters": {
-              "FREQ_HZ": {
-                "value": "100000000",
-                "value_src": "ip_prop"
-              },
-              "PHASE": {
-                "value": "0.0",
-                "value_src": "ip_prop"
-              },
-              "CLK_DOMAIN": {
-                "value": "/clk_wiz_0_clk_out1",
-                "value_src": "ip_prop"
-              }
-            }
-          },
-          "btn_in": {
-            "direction": "I"
-          },
-          "btn_state": {
-            "direction": "O"
-          },
-          "btn_pulse": {
-            "direction": "O"
-          }
-        }
-      },
-      "vga_sync_0": {
-        "vlnv": "xilinx.com:module_ref:vga_sync:1.0",
-        "xci_name": "design_1_vga_sync_0_0",
-        "xci_path": "ip\\design_1_vga_sync_0_0\\design_1_vga_sync_0_0.xci",
-        "inst_hier_path": "vga_sync_0",
-        "reference_info": {
-          "ref_type": "hdl",
-          "ref_name": "vga_sync",
-          "boundary_crc": "0x0"
-        },
-        "ports": {
-          "clk_100m": {
-            "direction": "I"
-          },
-          "h_count": {
-            "direction": "O",
-            "left": "31",
-            "right": "0"
-          },
-          "v_count": {
-            "direction": "O",
-            "left": "31",
-            "right": "0"
-          },
-          "hsync": {
-            "direction": "O"
-          },
-          "vsync": {
-            "direction": "O"
-          },
-          "video_on": {
-            "direction": "O"
-          }
-        }
       }
     },
     "nets": {
-      "btn_in_0_1": {
+      "btn_hour_1": {
         "ports": [
           "btn_hour",
-          "debounce_0/btn_in"
+          "u_deb_hour/btn_in"
         ]
       },
-      "btn_in_1_1": {
+      "btn_min_1": {
         "ports": [
           "btn_min",
-          "debounce_1/btn_in"
+          "u_deb_min/btn_in"
         ]
       },
-      "clk_wiz_0_clk_out1": {
+      "btn_rst_1": {
+        "ports": [
+          "btn_rst",
+          "u_deb_rst/btn_in"
+        ]
+      },
+      "clk_100m_1": {
         "ports": [
           "clk_100m",
-          "debounce_0/clk",
-          "debounce_1/clk",
-          "time_counter_0/clk",
-          "clock_renderer_0/clk_100m",
-          "vga_sync_0/clk_100m"
+          "u_time/clk",
+          "u_vga/clk_100m",
+          "u_deb_hour/clk",
+          "u_deb_min/clk",
+          "u_deb_rst/clk",
+          "u_render/clk_100m"
         ]
       },
-      "clock_renderer_0_VGA_B": {
+      "h_count": {
         "ports": [
-          "clock_renderer_0/VGA_B",
+          "u_vga/h_count",
+          "u_render/h_count"
+        ]
+      },
+      "hh": {
+        "ports": [
+          "u_time/hours",
+          "u_render/hours"
+        ]
+      },
+      "hsync_w": {
+        "ports": [
+          "u_vga/hsync",
+          "u_render/hsync_in"
+        ]
+      },
+      "inc_hour_pulse": {
+        "ports": [
+          "u_deb_hour/btn_pulse",
+          "u_time/inc_hour"
+        ]
+      },
+      "inc_min_pulse": {
+        "ports": [
+          "u_deb_min/btn_pulse",
+          "u_time/inc_min"
+        ]
+      },
+      "mm": {
+        "ports": [
+          "u_time/mins",
+          "u_render/mins"
+        ]
+      },
+      "rst_clean": {
+        "ports": [
+          "u_deb_rst/btn_state",
+          "u_time/rst"
+        ]
+      },
+      "ss": {
+        "ports": [
+          "u_time/secs",
+          "u_render/secs"
+        ]
+      },
+      "u_render_VGA_B": {
+        "ports": [
+          "u_render/VGA_B",
           "VGA_B"
         ]
       },
-      "clock_renderer_0_VGA_G": {
+      "u_render_VGA_G": {
         "ports": [
-          "clock_renderer_0/VGA_G",
+          "u_render/VGA_G",
           "VGA_G"
         ]
       },
-      "clock_renderer_0_VGA_HS_O": {
+      "u_render_VGA_HS_O": {
         "ports": [
-          "clock_renderer_0/VGA_HS_O",
+          "u_render/VGA_HS_O",
           "VGA_HS_O"
         ]
       },
-      "clock_renderer_0_VGA_R": {
+      "u_render_VGA_R": {
         "ports": [
-          "clock_renderer_0/VGA_R",
+          "u_render/VGA_R",
           "VGA_R"
         ]
       },
-      "clock_renderer_0_VGA_VS_O": {
+      "u_render_VGA_VS_O": {
         "ports": [
-          "clock_renderer_0/VGA_VS_O",
+          "u_render/VGA_VS_O",
           "VGA_VS_O"
         ]
       },
-      "debounce_0_btn_pulse": {
+      "v_count": {
         "ports": [
-          "debounce_0/btn_pulse",
-          "time_counter_0/inc_hour"
+          "u_vga/v_count",
+          "u_render/v_count"
         ]
       },
-      "debounce_1_btn_pulse": {
+      "vid_on_w": {
         "ports": [
-          "debounce_1/btn_pulse",
-          "time_counter_0/inc_min"
+          "u_vga/video_on",
+          "u_render/vid_in"
         ]
       },
-      "rst_0_1": {
+      "vsync_w": {
         "ports": [
-          "btn_rst",
-          "time_counter_0/rst"
-        ]
-      },
-      "time_counter_0_hours": {
-        "ports": [
-          "time_counter_0/hours",
-          "clock_renderer_0/hours"
-        ]
-      },
-      "time_counter_0_mins": {
-        "ports": [
-          "time_counter_0/mins",
-          "clock_renderer_0/mins"
-        ]
-      },
-      "time_counter_0_secs": {
-        "ports": [
-          "time_counter_0/secs",
-          "clock_renderer_0/secs"
-        ]
-      },
-      "vga_sync_0_h_count": {
-        "ports": [
-          "vga_sync_0/h_count",
-          "clock_renderer_0/h_count"
-        ]
-      },
-      "vga_sync_0_hsync": {
-        "ports": [
-          "vga_sync_0/hsync",
-          "clock_renderer_0/hsync_in"
-        ]
-      },
-      "vga_sync_0_v_count": {
-        "ports": [
-          "vga_sync_0/v_count",
-          "clock_renderer_0/v_count"
-        ]
-      },
-      "vga_sync_0_video_on": {
-        "ports": [
-          "vga_sync_0/video_on",
-          "clock_renderer_0/vid_in"
-        ]
-      },
-      "vga_sync_0_vsync": {
-        "ports": [
-          "vga_sync_0/vsync",
-          "clock_renderer_0/vsync_in"
+          "u_vga/vsync",
+          "u_render/vsync_in"
         ]
       }
     }

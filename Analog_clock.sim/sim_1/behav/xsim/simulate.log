@@ -1,5 +1,10 @@
 Time resolution is 1 ps
-Command failed: Simulator command interrupted.
-
-Simulation engine not responding
-The simulator has terminated in an unexpected manner.  Please review the simulation log (xsim.log) for details.
+Note: TB: Nhan btn_hour (tang gio 12 -> 13)
+Time: 2 ms  Iteration: 0  Process: /tb_top/stim_proc  File: C:/Xilinx/Vivado/2022.2/Project/Analog_clock/Analog_clock.srcs/sim_1/new/tb_top.vhd
+Note: TB: Nhan btn_min (tang phut 00 -> 01)
+Time: 27 ms  Iteration: 0  Process: /tb_top/stim_proc  File: C:/Xilinx/Vivado/2022.2/Project/Analog_clock/Analog_clock.srcs/sim_1/new/tb_top.vhd
+Note: TB: Nhan btn_rst (reset ve 12:00:00)
+Time: 52 ms  Iteration: 0  Process: /tb_top/stim_proc  File: C:/Xilinx/Vivado/2022.2/Project/Analog_clock/Analog_clock.srcs/sim_1/new/tb_top.vhd
+Note: TB: Hoan thanh mo phong tong the 100 ms
+Time: 100 ms  Iteration: 0  Process: /tb_top/stim_proc  File: C:/Xilinx/Vivado/2022.2/Project/Analog_clock/Analog_clock.srcs/sim_1/new/tb_top.vhd
+INFO: xsimkernel Simulation Memory Usage: 18248 KB (Peak: 18248 KB), Simulation CPU Usage: 842827 ms
