@@ -36,7 +36,7 @@ architecture rtl of clock_renderer is
     constant NUM_DX : num_coord_arr := (70, 121, 140, 121, 70, 0, -70, -121, -140, -121, -70, 0);
     constant NUM_DY : num_coord_arr := (121, 70, 0, -70, -121, -140, -121, -70, 0, 70, 121, 140);
 
-    -- 1. Thanh ghi chia 4 nhip: Goc -> Chi so LUT -> Tra bang -> Noi suy
+    -- Kh?i thanh ghi l??ng giác (4 nh?p): Góc -> Ch? s? LUT -> Tra b?ng -> N?i suy tuy?n tính
     signal ang_h_reg, ang_m_reg, ang_s_reg : integer range 0 to 719 := 0;
     signal idx0_h, idx1_h, cidx0_h, cidx1_h : idx_t := 0;
     signal idx0_m, idx1_m, cidx0_m, cidx1_m : idx_t := 0;
@@ -51,18 +51,18 @@ architecture rtl of clock_renderer is
     signal sx_m, sy_m : trig_t := 0;
     signal sx_s, sy_s : trig_t := 0;
 
-    -- 2. Pipeline Tang 1A
+    -- Thanh ghi T?ng Pipeline 1: Chuy?n ??i t?a ?? tâm (dx, dy) và tính bình ph??ng (dx², dy²)
     signal dx_s1a, dy_s1a   : coord_t := 0;
     signal dx2_s1a, dy2_s1a : integer range 0 to 410000 := 0;
     signal hs_s1a, vs_s1a, vid_s1a : std_logic := '0';
 
-    -- 3. Pipeline Tang 1B
+    -- Thanh ghi T?ng Pipeline 2: Tính tr? tuy?t ??i (|dx|, |dy|) và bình ph??ng bán kính (r²)
     signal dx_s1b, dy_s1b         : coord_t := 0;
     signal abs_dx_s1b, abs_dy_s1b : ucoord_t := 0;
     signal r2_s1b                 : integer range 0 to 820000 := 0;
     signal hs_s1b, vs_s1b, vid_s1b : std_logic := '0';
 
-    -- 4. Pipeline Tang 2A: Nhan DSP + Kiem tra tung o chu so rieng (vector 15 bit)
+    -- Thanh ghi T?ng Pipeline 3: Nhân t?a ?? v?i sin/cos b?ng DSP và gi?i mã vector 15-bit ch? s?
     signal h_dx_sx, h_dy_sy, h_dx_sy, h_dy_sx : prod_t := 0;
     signal m_dx_sx, m_dy_sy, m_dx_sy, m_dy_sx : prod_t := 0;
     signal s_dx_sx, s_dy_sy, s_dx_sy, s_dy_sx : prod_t := 0;
@@ -71,14 +71,14 @@ architecture rtl of clock_renderer is
     signal dial_num_vec_s2a       : std_logic_vector(14 downto 0) := (others => '0');
     signal hs_s2a, vs_s2a, vid_s2a : std_logic := '0';
 
-    -- 5. Pipeline Tang 2B: Gom OR 15 bit chu so + tinh tong/hieu kim & vach
+    -- Thanh ghi T?ng Pipeline 4: Tính dot/cross product, so sánh ng??ng hình h?c và g?p OR ch? s?
     signal hit_face_s2b, hit_rim_s2b, hit_center_s2b : boolean := false;
     signal hit_h_s2b, hit_m_s2b, hit_s_s2b           : boolean := false;
     signal hit_dial_num_s2b                          : boolean := false;
     signal htick_vec_s2b, mtick_vec_s2b              : std_logic_vector(15 downto 0) := (others => '0');
     signal hs_s2b, vs_s2b, vid_s2b : std_logic := '0';
 
-    -- 6. Pipeline Tang 2C
+    -- Thanh ghi T?ng Pipeline 5: G?p OR 16-bit v?ch chia gi?/phút và ??ng b? hóa tín hi?u hit
     signal hit_face_s2c, hit_rim_s2c, hit_center_s2c : boolean := false;
     signal hit_htick_s2c, hit_mtick_s2c              : boolean := false;
     signal hit_h_s2c, hit_m_s2c, hit_s_s2c           : boolean := false;
@@ -108,7 +108,7 @@ architecture rtl of clock_renderer is
                (abs(cross_v) <= half_width * 1024);
     end function;
 
-    -- Tra ve vector 15 bit rieng le cho tung o chu so (khong gop OR trong cung 1 nhip)
+    -- Tr? v? vector 15-bit riêng l? cho t?ng ô ch? s? (không g?p OR trong cùng 1 nh?p)
     function eval_dial_vec(dx, dy : coord_t) return std_logic_vector is
         variable rx, ry : integer;
         variable vec_v  : std_logic_vector(14 downto 0) := (others => '0');
@@ -141,7 +141,7 @@ architecture rtl of clock_renderer is
         return vec_v;
     end function;
 begin
-    -- Khoi 1: Tinh sin/cos 4 nhip
+    -- Kh?i tính l??ng giác (4 nh?p): Quy ??i gi?/phút/giây sang góc và n?i suy giá tr? sin/cos cho 3 kim
     process(clk_100m)
         variable d_s, d_m, d_h : idx_t;
     begin
@@ -194,7 +194,7 @@ begin
         end if;
     end process;
 
-    -- Khoi 2: PIPELINE TANG 1A
+    -- T?ng Pipeline 1: Chuy?n ??i t?a ?? pixel (h_count, v_count) sang h? t?a ?? tâm (dx, dy) và tính bình ph??ng (dx², dy²)
     process(clk_100m)
         variable v_dx, v_dy : coord_t;
     begin
@@ -207,7 +207,7 @@ begin
         end if;
     end process;
 
-    -- Khoi 3: PIPELINE TANG 1B
+    -- T?ng Pipeline 2: Tính giá tr? tuy?t ??i (|dx|, |dy|) cho ??i x?ng góc ph?n t? và tính bình ph??ng bán kính (r²)
     process(clk_100m)
     begin
         if rising_edge(clk_100m) then
@@ -218,7 +218,7 @@ begin
         end if;
     end process;
 
-    -- Khoi 4: PIPELINE TANG 2A (Nhan DSP + Tinh vector 15 bit chu so)
+    -- T?ng Pipeline 3: Nhân t?a ?? v?i sin/cos qua kh?i DSP (cho 3 kim và 16 v?ch chia) và gi?i mã bitmap 15-bit ch? s?
     process(clk_100m)
     begin
         if rising_edge(clk_100m) then
@@ -245,7 +245,7 @@ begin
         end if;
     end process;
 
-    -- Khoi 5: PIPELINE TANG 2B (Gom OR 15 bit chu so + so sanh nguong)
+    -- T?ng Pipeline 4: Tính dot/cross product, ki?m tra ng??ng hình h?c (m?t, vi?n, tâm, 3 kim, v?ch chia) và g?p OR 15-bit ch? s?
     process(clk_100m)
         variable dot_t, cross_t : integer range -2000000 to 2000000;
     begin
@@ -280,7 +280,7 @@ begin
         end if;
     end process;
 
-    -- Khoi 6: PIPELINE TANG 2C
+    -- T?ng Pipeline 5: G?p OR vector 16-bit v?ch chia gi?/phút và ??ng b? hóa toàn b? tín hi?u trúng (hit)
     process(clk_100m)
     begin
         if rising_edge(clk_100m) then
@@ -299,7 +299,7 @@ begin
         end if;
     end process;
 
-    -- Khoi 7: PIPELINE TANG 3 (Tron mau dau ra VGA)
+    -- T?ng Pipeline 6: Tr?n màu theo th? t? ?u tiên các l?p ?? h?a và xu?t tín hi?u ra c?ng VGA
     process(clk_100m)
     begin
         if rising_edge(clk_100m) then

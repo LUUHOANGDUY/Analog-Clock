@@ -28,7 +28,7 @@ architecture rtl of vga_sync is
     signal h_cnt   : integer range 0 to H_TOTAL-1 := 0;
     signal v_cnt   : integer range 0 to V_TOTAL-1 := 0;
 begin
-    -- Chia 100 MHz -> 25 MHz Pixel Clock Enable (chay tu do, khong bi ngat boi Reset gio)
+    -- Chia 100 MHz -> 25 MHz Pixel Clock Enable 
     process(clk_100m)
     begin
         if rising_edge(clk_100m) then
