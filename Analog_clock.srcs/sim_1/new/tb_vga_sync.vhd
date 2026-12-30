@@ -12,9 +12,8 @@ architecture sim of tb_vga_sync is
     signal vsync    : std_logic;
     signal video_on : std_logic;
 
-    constant CLK_PERIOD : time := 10 ns; -- Xung nh?p 100 MHz
+    constant CLK_PERIOD : time := 10 ns; 
 begin
-    -- Kh?i t?o module vga_sync c?n ki?m tra
     uut : entity work.vga_sync
         port map (
             clk_100m => clk_100m,
@@ -25,7 +24,6 @@ begin
             video_on => video_on
         );
 
-    -- T?o xung clock 100 MHz liên t?c
     clk_process : process
     begin
         clk_100m <= '0';
