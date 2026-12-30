@@ -1,9 +1,9 @@
 set_property -dict { PACKAGE_PIN E3 IOSTANDARD LVCMOS33 } [get_ports { clk_100m }]
 create_clock -add -name sys_clk_pin -period 10.000 [get_ports { clk_100m }]
 
-set_property -dict { PACKAGE_PIN D9 IOSTANDARD LVCMOS33 } [get_ports { btn_rst }]   ;# BTN0: Reset
-set_property -dict { PACKAGE_PIN C9 IOSTANDARD LVCMOS33 } [get_ports { btn_hour }]  ;# BTN1: Tang gio (giu de tua nhanh)
-set_property -dict { PACKAGE_PIN B9 IOSTANDARD LVCMOS33 } [get_ports { btn_min }]   ;# BTN2: Tang phut (giu de tua nhanh)
+set_property -dict { PACKAGE_PIN D9 IOSTANDARD LVCMOS33 } [get_ports { btn_rst }]    ;# BTN0: Reset
+set_property -dict { PACKAGE_PIN C9 IOSTANDARD LVCMOS33 } [get_ports { btn_hour }]   ;# BTN1: Tang gio (giu de tua nhanh)
+set_property -dict { PACKAGE_PIN B9 IOSTANDARD LVCMOS33 } [get_ports { btn_min }]    ;# BTN2: Tang phut (giu de tua nhanh)
 
 set_property -dict { PACKAGE_PIN E15 IOSTANDARD LVCMOS33 } [get_ports { VGA_R[0] }]
 set_property -dict { PACKAGE_PIN E16 IOSTANDARD LVCMOS33 } [get_ports { VGA_R[1] }]
