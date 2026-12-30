@@ -16,6 +16,7 @@ architecture sim of tb_top is
     signal VGA_G    : std_logic_vector(3 downto 0);
     signal VGA_B    : std_logic_vector(3 downto 0);
 
+
     constant CLK_PERIOD : time := 10 ns; 
 begin
     uut : entity work.top
