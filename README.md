@@ -16,7 +16,7 @@ Video sản phẩm: https://drive.google.com/drive/u/0/folders/1bgkmExdtDYmKVMrE
 - Lọc chống dội nút nhấn **20 ms** (2 tầng Flip-Flop chống siêu ổn định), tạo xung đơn 1 chu kỳ và hỗ trợ **auto-repeat** khi nhấn giữ (trễ **0,5 s**, tự lặp mỗi **0,12 s**).
 - Dựng hình thủ tục (*per-pixel*) hoàn toàn bằng phần cứng, **không cần Frame Buffer (0 KB)**, tiết kiệm ~450 KB bộ nhớ so với cách lưu khung hình truyền thống.
 - Áp dụng số học dấu phẩy tĩnh **Q10 (×1024)**, bảng tra `SIN_LUT` kết hợp nội suy tuyến tính bước **0,5°** và đối xứng 4 góc phần tư (rút gọn 60 vạch chia còn **16 hướng**).
-- Kiến trúc **Pipeline 6 tầng** kết hợp **62 khối DSP48E1** (Vivado tự suy luận), đạt **Timing Closure ở 100 MHz** (`WNS = +0,266 ns`, `WHS = +0,076 ns`).
+- Kiến trúc **Pipeline 6 tầng**.
 - Tạo tín hiệu VGA **640×480 @ 60 Hz** (khung tổng 800×525), đồng bộ ngang/dọc tích cực mức thấp (`hsync`, `vsync`), hỗ trợ **12-bit màu RGB444 (4096 màu)**.
 
 ## Phần cứng và điều khiển
