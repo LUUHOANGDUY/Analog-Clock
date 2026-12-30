@@ -55,6 +55,6 @@ begin
             end if;
         end if;
     end process;
-
+            
     btn_state <= deb_reg;
 end architecture;
