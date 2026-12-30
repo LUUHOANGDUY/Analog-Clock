@@ -1,6 +1,7 @@
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 
+
 entity tb_vga_sync is
 end tb_vga_sync;
 
